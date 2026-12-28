@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RichaStudio — Independent Design &amp; Manga/VN Asset Studio · Portfolio</title>
+<meta name="description" content="RichaStudio portfolio — 14 selected works from BOKUSEN, a 137-piece monochrome manga &amp; visual-novel finishing kit. 100% Non-AI, hand-coded procedural assets. Contact: ghcks1996@gmail.com">
+<meta name="theme-color" content="#F4F2EA">
+<meta property="og:title" content="RichaStudio — Independent Design &amp; Manga/VN Asset Studio">
+<meta property="og:description" content="14 selected works: speech bubbles, effect lines, screentones and panel templates. 100% Non-AI, hand-coded procedural assets. Contact: ghcks1996@gmail.com">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23C43828'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F4F2EA' font-family='serif'%3E墨%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  @font-face{font-family:"InterVar";src:url("assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  @font-face{font-family:"JetBrainsMonoVar";src:url("assets/fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+  :root{
+    --paper:#F4F2EA;
+    --paper-hi:#FBF9F3;
+    --paper-lo:#E9E4D6;
+    --ink:#111111;
+    --mid:#45433f;
+    --soft:#6c6962;
+    --hair:#CFCBC1;
+    --hair-2:#BDB8AC;
+    --vermilion:#C43828;
+    --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"InterVar",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrainsMonoVar",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --cjk:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif KR","Batang",serif;
+    --max:1200px;
+    --gut:clamp(20px,4vw,44px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
+    font-optical-sizing:auto;font-kerning:normal;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.9;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),radial-gradient(100% 100% at 50% 100%,rgba(60,50,30,.08),rgba(60,50,30,0) 60%);
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+  ::selection{background:var(--vermilion);color:var(--paper)}
+  a{color:inherit}
+  img{max-width:100%}
+  :focus-visible{outline:2px solid var(--vermilion);outline-offset:3px}
+
+  /* ---------- folio + hero ---------- */
+  .folio{display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+    padding-top:22px;padding-bottom:13px;border-bottom:1px solid var(--hair);
+    font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--soft)}
+  .folio b{color:var(--ink);font-weight:700}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:clamp(28px,5vw,72px);
+    padding:clamp(34px,5vw,58px) 0 clamp(34px,4.4vw,52px)}
+  .kicker{display:flex;align-items:center;gap:12px;margin:0;
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
+  .kicker::before{content:"";width:9px;height:9px;background:var(--vermilion);flex:none}
+  h1{
+    font-family:var(--serif);font-weight:600;letter-spacing:-.025em;line-height:.92;
+    font-size:clamp(62px,10.4vw,128px);margin:18px 0 0 -4px;color:var(--ink);
+    display:flex;align-items:flex-end;gap:.14em;flex-wrap:wrap;
+  }
+  h1 .seal{
+    display:inline-block;flex:none;background:var(--vermilion);color:var(--paper-hi);
+    font-family:var(--cjk);font-weight:700;font-size:.30em;line-height:1;
+    padding:.30em .26em .24em;border-radius:.10em;transform:rotate(-3deg) translateY(-.22em);
+    box-shadow:inset 0 0 0 2px rgba(244,242,234,.35),0 1px 0 rgba(0,0,0,.12);
+    letter-spacing:0;
+  }
+  .lede{font-size:clamp(17px,1.55vw,20px);line-height:1.6;color:var(--mid);max-width:56ch;margin:26px 0 0}
+  .lede strong{color:var(--ink);font-weight:600}
+  .statement{
+    display:inline-flex;align-items:center;gap:11px;margin:28px 0 0;
+    border:1.5px solid var(--ink);padding:10px 16px 9px;
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+    background:rgba(255,255,255,.28);
+  }
+  .statement i{width:9px;height:9px;background:var(--vermilion);flex:none}
+
+  .contact{border-left:1px solid var(--hair);padding-left:clamp(22px,2.6vw,34px);align-self:start}
+  .contact .label{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .contact .email{
+    display:inline-block;font-family:var(--mono);font-weight:700;font-size:clamp(18px,1.9vw,23px);letter-spacing:-.01em;
+    color:var(--ink);text-decoration:none;border-bottom:3px solid var(--vermilion);padding-bottom:5px;line-height:1.25;
+    word-break:break-all;overflow-wrap:anywhere;
+  }
+  .contact .email:hover{color:var(--vermilion)}
+  .contact dl{margin:26px 0 0;display:grid;gap:0}
+  .contact dl div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--hair);align-items:baseline}
+  .contact dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .contact dd{margin:0;font-size:14px;color:var(--mid);line-height:1.45}
+  .contact dd b{color:var(--ink);font-weight:600}
+
+  /* ---------- works ---------- */
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    border-top:1.5px solid var(--ink);padding-top:26px}
+  .section-head h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1;
+    font-size:clamp(34px,4.6vw,58px);margin:0}
+  .section-head .aside{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:right;line-height:1.8}
+  .section-head .aside b{color:var(--ink);font-weight:700}
+
+  .filters{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;
+    margin-top:26px;border-bottom:1px solid var(--hair);padding-bottom:0}
+  .filter-set{display:flex;flex-wrap:wrap;gap:0 28px}
+  .filter{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+    padding:9px 0 11px;cursor:pointer;color:var(--soft);
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+    transition:color .2s,border-color .2s;
+  }
+  .filter sup{font-size:9px;margin-left:4px;letter-spacing:.04em;color:var(--soft);vertical-align:super}
+  .filter:hover{color:var(--ink)}
+  .filter[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--vermilion)}
+  .filter[aria-pressed="true"] sup{color:var(--vermilion)}
+  .count{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .count b{color:var(--ink);font-weight:700}
+
+  .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(42px,5.6vw,68px) clamp(22px,4vw,52px);margin-top:38px}
+  .work{min-width:0}
+  .work[hidden]{display:none}
+  .work-btn{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:inherit;font:inherit}
+  .frame{
+    position:relative;background:var(--paper-lo);overflow:hidden;
+    box-shadow:0 1px 0 rgba(30,26,18,.10),0 18px 42px -26px rgba(30,24,14,.55);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(17,17,17,.10);pointer-events:none}
+  .work-btn:hover .frame,.work-btn:focus-visible .frame{transform:translateY(-5px);box-shadow:0 1px 0 rgba(30,26,18,.10),0 30px 56px -26px rgba(30,24,14,.6)}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+  .cap{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 14px;padding-top:18px}
+  .cap .num{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.12;color:var(--vermilion);font-variant-numeric:lining-nums tabular-nums}
+  .cap .cat{margin:3px 0 0;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--soft)}
+  .cap h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.05vw,26px);line-height:1.17;letter-spacing:-.01em;margin:5px 0 9px}
+  .cap .desc{margin:0;font-size:14.5px;line-height:1.56;color:var(--mid);max-width:52ch}
+  .cap .meta{margin:11px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--soft);text-transform:uppercase;line-height:1.55}
+  .view{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink)}
+  .view::after{content:"↗";font-size:13px;transition:transform .25s}
+  .work-btn:hover .view::after{transform:translate(2px,-2px)}
+  .work-btn:hover .view{color:var(--vermilion)}
+  .work-btn:hover h3{color:#000}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:clamp(70px,9vw,110px);border-top:1.5px solid var(--ink);padding-top:clamp(34px,4vw,52px);padding-bottom:40px}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(30px,5vw,72px)}
+  .foot-h{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(26px,2.8vw,36px);line-height:1.08;margin:0 0 6px}
+  .foot-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+  .channels{list-style:none;margin:0;padding:0}
+  .channels li{border-top:1px solid var(--hair)}
+  .channels li:last-child{border-bottom:1px solid var(--hair)}
+  .channel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 18px;padding:17px 0 16px;text-decoration:none;align-items:center;transition:padding .25s}
+  .channel .ch-name{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.005em}
+  .channel .ch-name small{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--soft);margin-left:8px;vertical-align:middle}
+  .channel .ch-note{grid-column:1;font-size:13.5px;color:var(--soft);line-height:1.45}
+  .channel .ch-arrow{grid-row:1 / span 2;grid-column:2;font-family:var(--mono);font-size:16px;color:var(--ink);transition:transform .25s,color .25s}
+  .channel:hover .ch-name{color:var(--vermilion)}
+  .channel:hover .ch-arrow{transform:translateX(4px);color:var(--vermilion)}
+
+  .license p{margin:0 0 14px;font-size:14.5px;line-height:1.64;color:var(--mid)}
+  .license p strong{color:var(--ink);font-weight:600}
+  .license .rule-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--hair);font-size:13.5px;line-height:1.5}
+  .license .rule-row:last-of-type{border-bottom:1px solid var(--hair)}
+  .license .rule-row dt{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);padding-top:2px}
+  .license .rule-row dd{margin:0;color:var(--mid)}
+  .license dl{margin:18px 0 0}
+  .nonai{margin-top:20px;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--ink);padding:8px 14px 7px;background:rgba(255,255,255,.28);
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .nonai i{width:8px;height:8px;background:var(--vermilion);flex:none}
+
+  .colophon{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:baseline;
+    margin-top:clamp(34px,4vw,52px);border-top:1px solid var(--hair);padding-top:18px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--soft)}
+  .colophon a{text-decoration:none;border-bottom:1px solid var(--hair-2)}
+  .colophon a:hover{color:var(--vermilion);border-color:var(--vermilion)}
+  .colophon a.plain{text-transform:none;letter-spacing:.03em;border-bottom-color:var(--hair-2)}
+  .colophon .to-top::after{content:" ↑"}
+
+  /* ---------- lightbox ---------- */
+  dialog.lb{
+    border:0;padding:0;margin:0;background:transparent;color:var(--paper);
+    width:100vw;height:100vh;max-width:none;max-height:none;overflow:hidden;
+  }
+  dialog.lb::backdrop{background:rgba(13,12,10,.94)}
+  .lb-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.6vh,30px) clamp(12px,3vw,40px);gap:14px}
+  .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%}
+  .lb-img{display:block;max-width:min(1240px,100%);max-height:100%;width:auto;height:auto;
+    box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(244,242,234,.16);background:var(--paper)}
+  .lb-bar{width:min(1240px,100%);display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex:none}
+  .lb-txt{min-width:0}
+  .lb-cat{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#E0725C}
+  .lb-title{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,30px);line-height:1.15;margin:4px 0 4px;color:var(--paper-hi)}
+  .lb-meta{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#B9B4A7}
+  .lb-desc{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:#CFCBBF;max-width:78ch}
+  .lb-ctl{display:flex;align-items:center;gap:8px;flex:none}
+  .lb-btn{
+    appearance:none;background:transparent;border:1px solid rgba(244,242,234,.32);color:var(--paper);
+    width:42px;height:42px;border-radius:50%;cursor:pointer;font-family:var(--mono);font-size:15px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s;
+  }
+  .lb-btn:hover{background:var(--vermilion);border-color:var(--vermilion);color:var(--paper-hi)}
+  .lb-n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#B9B4A7;min-width:62px;text-align:center}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .contact{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:24px}
+    .foot-grid{grid-template-columns:1fr}
+    .section-head .aside{text-align:left}
+  }
+  @media (max-width:680px){
+    .works{grid-template-columns:1fr;gap:44px}
+    .cap{grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding-top:14px}
+    .cap .num{font-size:23px}
+    .filter-set{gap:0 20px}
+    .filter{font-size:10.5px;letter-spacing:.1em}
+    .lb-bar{flex-direction:column;align-items:flex-start;gap:10px}
+    .lb-desc{display:none}
+    .contact dl div{grid-template-columns:78px 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    body::before,body::after,.filters,.lb,.to-top{display:none!important}
+    .works{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="folio">
+      <span><b>RICHASTUDIO</b> &nbsp;·&nbsp; Portfolio</span>
+      <span>2026 Edition &nbsp;·&nbsp; 14 Works</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-main">
+        <p class="kicker">Independent Design &amp; Manga/VN Asset Studio</p>
+        <h1>RichaStudio<span class="seal" aria-hidden="true">墨</span></h1>
+        <p class="lede">Monochrome finishing assets for manga, webtoon and visual-novel makers — speech bubbles, effect lines, screentones and B5 panel templates drawn in one consistent ink-and-paper hand. <strong>BOKUSEN</strong>, 137 pieces, every mark made by hand-written code.</p>
+        <p class="statement"><i aria-hidden="true"></i>100% Non-AI, Hand-Coded Procedural Assets</p>
+      </div>
+
+      <aside class="contact" aria-label="Contact and collection facts">
+        <p class="label">Contact &nbsp;—&nbsp; account email</p>
+        <a class="email" href="mailto:ghcks1996@gmail.com">ghcks1996@gmail.com</a>
+        <dl>
+          <div><dt>Collection</dt><dd><b>BOKUSEN</b> — Manga &amp; VN Finish Kit</dd></div>
+          <div><dt>Works</dt><dd>14 selected &nbsp;·&nbsp; 137 assets</dd></div>
+          <div><dt>Formats</dt><dd>Transparent PNG 2000–2400 px &nbsp;·&nbsp; SVG</dd></div>
+          <div><dt>License</dt><dd>Commercial use OK &nbsp;·&nbsp; no credit required</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ================= WORKS ================= -->
+  <main>
+    <section aria-labelledby="works-h">
+      <div class="section-head">
+        <h2 id="works-h">Selected Works</h2>
+        <p class="aside"><b>14 works</b> — Speech Bubbles · FX Lines · Screentones · Panels<br>All mockups built from the real BOKUSEN asset files</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter works by category">
+        <div class="filter-set">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All<sup>14</sup></button>
+          <button class="filter" type="button" data-filter="bubbles" aria-pressed="false">Speech Bubbles<sup>5</sup></button>
+          <button class="filter" type="button" data-filter="fx" aria-pressed="false">FX Lines<sup>3</sup></button>
+          <button class="filter" type="button" data-filter="tones" aria-pressed="false">Screentones<sup>3</sup></button>
+          <button class="filter" type="button" data-filter="panels" aria-pressed="false">Panels<sup>3</sup></button>
+        </div>
+        <p class="count" id="count" aria-live="polite">Showing <b>14</b> of 14 works</p>
+      </div>
+
+      <div class="works" id="works">
+
+        <article class="work" data-cat="bubbles" data-num="01">
+          <button class="work-btn" type="button" aria-label="Enlarge work 01: The Quiet Panels — Editorial Spread">
+            <div class="frame"><img src="assets/work-01.png" width="1200" height="900" loading="lazy" alt="Two-page magazine spread mockup: a duotone halftone artwork with a white speech bubble reading “I never heard the door open.” and a line whisper bubble, beside an editorial feature page with serif headline, columns and two more bubbles."></div>
+            <div class="cap">
+              <span class="num">01</span>
+              <div>
+                <p class="cat">Speech Bubbles</p>
+                <h3>The Quiet Panels — Editorial Spread</h3>
+                <p class="desc">White and line bubbles dropped into a two-page magazine feature over duotone artwork.</p>
+                <p class="meta">White 43 · Line 15 · 2000 × 1500 px transparent PNG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="bubbles" data-num="02">
+          <button class="work-btn" type="button" aria-label="Enlarge work 02: After Midnight — Visual Novel Frame">
+            <div class="frame"><img src="assets/work-02.png" width="1200" height="900" loading="lazy" alt="16:9 visual novel frame mockup: a warm light scene with white and line bubbles, and a dark inset frame with black bubbles and white focus lines."></div>
+            <div class="cap">
+              <span class="num">02</span>
+              <div>
+                <p class="cat">Speech Bubbles</p>
+                <h3>After Midnight — Visual Novel Frame</h3>
+                <p class="desc">A 16:9 VN mockup: white and line bubbles on a light scene, black bubbles with white focus lines on a dark one.</p>
+                <p class="meta">White · Line · Black · 16:9 frame mockup</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="bubbles" data-num="03">
+          <button class="work-btn" type="button" aria-label="Enlarge work 03: Midnight Static — Dark UI Story Feed">
+            <div class="frame"><img src="assets/work-03.png" width="1200" height="900" loading="lazy" alt="Dark mode story app card with black bubbles and white outlines, beside a tray of nine more black bubbles on a dark surface."></div>
+            <div class="cap">
+              <span class="num">03</span>
+              <div>
+                <p class="cat">Speech Bubbles</p>
+                <h3>Midnight Static — Dark UI Story Feed</h3>
+                <p class="desc">All eleven black bubbles in a night-mode story app: a two-message feed plus a dark tray of nine.</p>
+                <p class="meta">Black 11 · white stroke · 2000 × 1500 px PNG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="bubbles" data-num="04">
+          <button class="work-btn" type="button" aria-label="Enlarge work 04: Footsteps — Two-Cut Sequence">
+            <div class="frame"><img src="assets/work-04.png" width="1200" height="900" loading="lazy" alt="Two-cut manga sequence with a slanted gutter: five line-art bubbles with transparent interiors over screentone artwork."></div>
+            <div class="cap">
+              <span class="num">04</span>
+              <div>
+                <p class="cat">Speech Bubbles</p>
+                <h3>Footsteps — Two-Cut Sequence</h3>
+                <p class="desc">Line-only bubbles with transparent interiors across a slanted two-cut sequence — the screentone shows through.</p>
+                <p class="meta">Line 15 · transparent interior · 2000 × 1500 px PNG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="bubbles" data-num="05">
+          <button class="work-btn" type="button" aria-label="Enlarge work 05: Speech, Marked — Bubble Specimen">
+            <div class="frame"><img src="assets/work-05.png" width="1200" height="900" loading="lazy" alt="Foundry-style specimen sheet of six speech bubble types: narration, whisper, thought, shout, linked and octagon, with a large numeral 69."></div>
+            <div class="cap">
+              <span class="num">05</span>
+              <div>
+                <p class="cat">Speech Bubbles</p>
+                <h3>Speech, Marked — Bubble Specimen</h3>
+                <p class="desc">A foundry-style specimen of speech grammar: narration, whisper, thought, shout, linked and octagon bubbles.</p>
+                <p class="meta">69 bubbles · white 43 · black 11 · line 15</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="fx" data-num="06">
+          <button class="work-btn" type="button" aria-label="Enlarge work 06: No Exit — Poster Study">
+            <div class="frame"><img src="assets/work-06.png" width="1200" height="900" loading="lazy" alt="A2 poster mockup taped to a wall: black focus lines radiate from a central white bubble that reads NO EXIT, above a cream text block and a vermilion band."></div>
+            <div class="cap">
+              <span class="num">06</span>
+              <div>
+                <p class="cat">FX Lines</p>
+                <h3>No Exit — Poster Study</h3>
+                <p class="desc">One focus-line asset carried to an A2 two-colour poster with a white bubble title and a vermilion band.</p>
+                <p class="meta">Focus lines 7 · 2400 × 2400 px PNG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="fx" data-num="07">
+          <button class="work-btn" type="button" aria-label="Enlarge work 07: Drawn to the Point — Focus Line Macro">
+            <div class="frame"><img src="assets/work-07.png" width="1200" height="900" loading="lazy" alt="Macro loupe view of dense focus lines with leader callouts, a source thumbnail with a red crop window, and notes on vector-first geometry."></div>
+            <div class="cap">
+              <span class="num">07</span>
+              <div>
+                <p class="cat">FX Lines</p>
+                <h3>Drawn to the Point — Focus Line Macro</h3>
+                <p class="desc">A macro look at the tapered rays and open centre of fx02 at native 2400 px — hard vector edges, no upscaling.</p>
+                <p class="meta">36 effect lines · black 23 · white 13</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="fx" data-num="08">
+          <button class="work-btn" type="button" aria-label="Enlarge work 08: Four Frames of Impact — Motion Strip">
+            <div class="frame"><img src="assets/work-08.png" width="1200" height="900" loading="lazy" alt="Dark film strip with four frames showing white effect lines — uniflash bold, beta flash, diagonal speed lines and curved stream — plus six black effect line tiles below."></div>
+            <div class="cap">
+              <span class="num">08</span>
+              <div>
+                <p class="cat">FX Lines</p>
+                <h3>Four Frames of Impact — Motion Strip</h3>
+                <p class="desc">White effect lines on a four-frame film strip: uniflash, beta flash, diagonal speed and curved stream.</p>
+                <p class="meta">White 13 · black 23 · 2400 × 2400 px PNG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="tones" data-num="09">
+          <button class="work-btn" type="button" aria-label="Enlarge work 09: Under the Glass — Halftone Macro">
+            <div class="frame"><img src="assets/work-09.png" width="1200" height="900" loading="lazy" alt="Large circular loupe showing halftone dots growing from pinpoint to full size, with callout labels, a coverage ramp and five source tone tiles."></div>
+            <div class="cap">
+              <span class="num">09</span>
+              <div>
+                <p class="cat">Screentones</p>
+                <h3>Under the Glass — Halftone Macro</h3>
+                <p class="desc">A loupe on tone01: halftone dots growing along a 45° screen from pinpoint to full size, with a coverage ramp.</p>
+                <p class="meta">12 screentones · 2400 × 2400 px PNG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="tones" data-num="10">
+          <button class="work-btn" type="button" aria-label="Enlarge work 10: The Tone Book — Swatch Fan">
+            <div class="frame"><img src="assets/work-10.png" width="1200" height="900" loading="lazy" alt="Seven printed swatch cards fanned out on a warm grey table, each carrying a different screentone sample, with a legend of all twelve tones below."></div>
+            <div class="cap">
+              <span class="num">10</span>
+              <div>
+                <p class="cat">Screentones</p>
+                <h3>The Tone Book — Swatch Fan</h3>
+                <p class="desc">Twelve screentones fanned out as printed swatch cards — black editions and a white cut on ink.</p>
+                <p class="meta">12 screentones · black + white editions</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="tones" data-num="11">
+          <button class="work-btn" type="button" aria-label="Enlarge work 11: The Long Hall — Splash Plate">
+            <div class="frame"><img src="assets/work-11.png" width="1200" height="900" loading="lazy" alt="B5 splash page mockup built from three screentones, white focus lines and two white bubbles, with a right-hand legend of the tones used."></div>
+            <div class="cap">
+              <span class="num">11</span>
+              <div>
+                <p class="cat">Screentones</p>
+                <h3>The Long Hall — Splash Plate</h3>
+                <p class="desc">Three tone tiles clipped into one B5 splash panel, with white effect lines and two white bubbles above.</p>
+                <p class="meta">p08_splash_single · tone01 · tone08 · tone12</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="panels" data-num="12">
+          <button class="work-btn" type="button" aria-label="Enlarge work 12: Ten Ways to Cut a Page — Layout Sheet">
+            <div class="frame"><img src="assets/work-12.png" width="1200" height="900" loading="lazy" alt="Drafting sheet showing all ten B5 manga panel layouts with registration marks, dimension line and a drawing title block."></div>
+            <div class="cap">
+              <span class="num">12</span>
+              <div>
+                <p class="cat">Panels</p>
+                <h3>Ten Ways to Cut a Page — Layout Sheet</h3>
+                <p class="desc">All ten B5 panel layouts drawn as a drafting sheet: 4-koma to splash page, 15 mm margin, 40 px gutter.</p>
+                <p class="meta">10 layouts · 2150 × 3035 px PNG + SVG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="panels" data-num="13">
+          <button class="work-btn" type="button" aria-label="Enlarge work 13: One Template, Four Layers — B5 Proof">
+            <div class="frame"><img src="assets/work-13.png" width="1200" height="900" loading="lazy" alt="B5 manga page proof built from one five-panel template, beside four progressive layer thumbnails: layout, screentones, effect lines, bubbles and type."></div>
+            <div class="cap">
+              <span class="num">13</span>
+              <div>
+                <p class="cat">Panels</p>
+                <h3>One Template, Four Layers — B5 Proof</h3>
+                <p class="desc">p03_tier3_top_split built up in four layers: layout, screentones, effect lines, then six bubbles and type.</p>
+                <p class="meta">5 panels · 2150 × 3035 px · PNG + SVG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="work" data-cat="panels" data-num="14">
+          <button class="work-btn" type="button" aria-label="Enlarge work 14: Two Pages, Two Rhythms — Open Spread">
+            <div class="frame"><img src="assets/work-14.png" width="1200" height="900" loading="lazy" alt="Open book spread mockup: a four-koma page on the left and a diagonal-cut action page on the right, both filled with tones, effect lines and bubbles."></div>
+            <div class="cap">
+              <span class="num">14</span>
+              <div>
+                <p class="cat">Panels</p>
+                <h3>Two Pages, Two Rhythms — Open Spread</h3>
+                <p class="desc">An open-spread mockup: a four-koma page (p01) and a diagonal-cut action page (p07) from the same kit.</p>
+                <p class="meta">p01 · p07 · B5 300 dpi PNG + SVG</p>
+                <span class="view">View work</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="foot-grid">
+      <section aria-labelledby="ch-h">
+        <p class="foot-k">Where to find the work</p>
+        <h2 class="foot-h" id="ch-h">Available listings</h2>
+        <ul class="channels">
+          <li><a class="channel" href="https://richastudio.booth.pm/items/9504911" target="_blank" rel="noopener noreferrer">
+            <span class="ch-name">BOOTH <small>#9504911</small></span>
+            <span class="ch-note">「墨線 -BOKUSEN-」 Manga finish kit · 137 assets · JPY 1,200</span>
+            <span class="ch-arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="channel" href="https://4622128285302.gumroad.com" target="_blank" rel="noopener noreferrer">
+            <span class="ch-name">Gumroad <small>RichaSheet · RichaStudio</small></span>
+            <span class="ch-note">Practical spreadsheets, planners and design templates · USD</span>
+            <span class="ch-arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="channel" href="https://litt.ly/ghcks1996" target="_blank" rel="noopener noreferrer">
+            <span class="ch-name">RichaSheet <small>Korean storefront</small></span>
+            <span class="ch-note">Spreadsheet templates for Korean sellers and small shops</span>
+            <span class="ch-arrow" aria-hidden="true">→</span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="license" aria-labelledby="lic-h">
+        <p class="foot-k">Terms</p>
+        <h2 class="foot-h" id="lic-h">Commercial License &amp; Non-AI Statement</h2>
+        <p><strong>Every work shown is original, made by hand-written drawing code</strong> — vector geometry, halftone maths and typography rendered straight to transparent PNG and editable SVG. No image-generation AI, no AI upscaling, no tracing, and no third-party stock, fonts or photographs are used in the artwork. Headlines, body copy, mock backgrounds and dialogue inside the mockups are preview-only and are not part of the asset files.</p>
+        <dl>
+          <div class="rule-row"><dt>Allowed</dt><dd>Personal and commercial use — manga, doujinshi, e-books, games, videos, streams, thumbnails, social posts, ads and goods. Modify freely (colour, size, flip, transform). No credit required.</dd></div>
+          <div class="rule-row"><dt>Not allowed</dt><dd>Redistributing, reselling or sharing the asset files themselves, free or paid; reselling modified assets as an asset pack or template; claiming the assets as your own.</dd></div>
+          <div class="rule-row"><dt>Delivery</dt><dd>Digital download · transparent PNG + SVG · provided “as is”.</dd></div>
+        </dl>
+        <p class="nonai"><i aria-hidden="true"></i>Non-AI · No credit required</p>
+      </section>
+    </div>
+
+    <div class="colophon">
+      <span>© 2026 RichaStudio &nbsp;·&nbsp; <a class="plain" href="mailto:ghcks1996@gmail.com">ghcks1996@gmail.com</a></span>
+      <span>Static HTML + CSS &nbsp;·&nbsp; <a class="to-top" href="#top">Back to top</a></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<dialog class="lb" id="lb" aria-label="Work viewer">
+  <div class="lb-wrap">
+    <div class="lb-stage">
+      <img class="lb-img" id="lb-img" src="assets/work-01.png" alt="">
+    </div>
+    <div class="lb-bar">
+      <div class="lb-txt">
+        <p class="lb-cat" id="lb-cat"></p>
+        <p class="lb-title" id="lb-title"></p>
+        <p class="lb-desc" id="lb-desc"></p>
+        <p class="lb-meta" id="lb-meta"></p>
+      </div>
+      <div class="lb-ctl">
+        <button class="lb-btn" id="lb-prev" type="button" aria-label="Previous work">←</button>
+        <span class="lb-n" id="lb-n" aria-live="polite">01 / 14</span>
+        <button class="lb-btn" id="lb-next" type="button" aria-label="Next work">→</button>
+        <button class="lb-btn" id="lb-close" type="button" aria-label="Close viewer">✕</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var works = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var countEl = document.getElementById('count');
+
+  function data(el){
+    var img = el.querySelector('img');
+    return {
+      el: el,
+      cat: el.getAttribute('data-cat'),
+      num: el.getAttribute('data-num'),
+      src: img.getAttribute('src'),
+      alt: img.getAttribute('alt'),
+      catLabel: el.querySelector('.cat').textContent.trim(),
+      title: el.querySelector('h3').textContent.trim(),
+      desc: el.querySelector('.desc').textContent.trim(),
+      meta: el.querySelector('.meta').textContent.trim()
+    };
+  }
+  var items = works.map(data);
+
+  /* ---------- category filter ---------- */
+  function applyFilter(cat){
+    var shown = 0;
+    items.forEach(function(it){
+      var ok = (cat === 'all' || it.cat === cat);
+      it.el.hidden = !ok;
+      if(ok) shown++;
+    });
+    filters.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false'); });
+    countEl.innerHTML = 'Showing <b>' + shown + '</b> of ' + items.length + ' works';
+  }
+  filters.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-filter')); });
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCat = document.getElementById('lb-cat');
+  var lbTitle = document.getElementById('lb-title');
+  var lbDesc = document.getElementById('lb-desc');
+  var lbMeta = document.getElementById('lb-meta');
+  var lbN = document.getElementById('lb-n');
+  var current = -1;
+  var visible = [];
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function show(idx){
+    visible = items.filter(function(it){ return !it.el.hidden; });
+    if(!visible.length) return;
+    if(idx < 0) idx = visible.length - 1;
+    if(idx >= visible.length) idx = 0;
+    current = idx;
+    var it = visible[idx];
+    lbImg.src = it.src;
+    lbImg.alt = it.alt;
+    lbCat.textContent = it.catLabel + '  ·  WORK ' + it.num;
+    lbTitle.textContent = it.title;
+    lbDesc.textContent = it.desc;
+    lbMeta.textContent = it.meta;
+    lbN.textContent = pad(idx + 1) + ' / ' + pad(visible.length);
+    // preload neighbours
+    [idx - 1, idx + 1].forEach(function(k){
+      var n = visible[(k + visible.length) % visible.length];
+      if(n){ var p = new Image(); p.src = n.src; }
+    });
+  }
+
+  function openFor(el){
+    var idx = items.findIndex(function(it){ return it.el === el; });
+    visible = items.filter(function(it){ return !it.el.hidden; });
+    var v = visible.indexOf(items[idx]);
+    if(v < 0) v = 0;
+    lb.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    show(v);
+  }
+  function close(){
+    if(lb.open) lb.close();
+  }
+
+  items.forEach(function(it){
+    it.el.querySelector('.work-btn').addEventListener('click', function(){ openFor(it.el); });
+  });
+  document.getElementById('lb-prev').addEventListener('click', function(){ show(current - 1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ show(current + 1); });
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  lb.addEventListener('close', function(){ document.documentElement.style.overflow = ''; });
+  document.addEventListener('keydown', function(e){
+    if(!lb.open) return;
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); show(current - 1); }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); show(current + 1); }
+  });
+})();
+</script>
+</body>
+</html>
